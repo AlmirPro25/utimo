@@ -1,0 +1,12 @@
+.runtime/
+logs/
+.env.production.local
+.env
+.env.production
+frontend/node_modules/
+whatsapp-adapter/node_modules/
+frontend/build/
+whatsapp-adapter/.wwebjs_auth/
+whatsapp-session/
+backend/data/*.db
+uploads/

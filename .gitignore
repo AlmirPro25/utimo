@@ -1,0 +1,20 @@
+# Build outputs and large files
+**/release/
+**/win-unpacked/
+*.asar
+*.zip
+*.exe
+
+# Node modules
+node_modules/
+
+# Cache
+.wwebjs_cache/
+.wwebjs_auth/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

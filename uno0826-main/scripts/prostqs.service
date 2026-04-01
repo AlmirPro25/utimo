@@ -1,0 +1,36 @@
+[Unit]
+Description=PROST-QS Backend API
+Documentation=https://github.com/AlmirPro25/uno0826
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/apps/uno0826/prostqs-kernel-backend
+ExecStart=/home/ubuntu/apps/uno0826/prostqs-kernel-backend/prostqs-api
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/prostqs/access.log
+StandardError=append:/var/log/prostqs/error.log
+
+# Variáveis de ambiente
+EnvironmentFile=/home/ubuntu/apps/uno0826/prostqs-kernel-backend/.env
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/prostqs
+
+# Limites
+LimitNOFILE=65536
+LimitNPROC=512
+
+# Timeout
+TimeoutStartSec=30s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target
